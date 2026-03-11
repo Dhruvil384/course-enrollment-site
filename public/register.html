@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a new student account on CourseHub.">
+  <title>Sign Up — CourseHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar-brand">
+      <span class="icon">🎓</span>
+      CourseHub
+    </a>
+    <ul class="navbar-links">
+      <li><a href="login.html">Log In</a></li>
+      <li><a href="register.html" class="btn-nav-primary active">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  <!-- Register Form -->
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <p class="subtitle">Join CourseHub and start enrolling in courses today.</p>
+
+      <div class="alert alert-success" id="alert-success">
+        <span>✅</span>
+        <span id="success-message">Registration successful!</span>
+      </div>
+      <div class="alert alert-error" id="alert-error">
+        <span>⚠️</span>
+        <span id="error-message">Something went wrong.</span>
+      </div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group" id="name-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Ravi Kumar" autocomplete="name" required>
+          <span class="error-text" id="name-error">Please enter your full name</span>
+        </div>
+
+        <div class="form-group" id="email-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="e.g. ravi@college.edu" autocomplete="email" required>
+          <span class="error-text" id="email-error">Please enter a valid email address</span>
+        </div>
+
+        <div class="form-group" id="password-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Minimum 6 characters" autocomplete="new-password" required>
+          <span class="error-text" id="password-error">Password must be at least 6 characters</span>
+        </div>
+
+        <div class="form-group" id="confirm-password-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input type="password" id="confirm-password" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+          <span class="error-text" id="confirm-password-error">Passwords do not match</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary form-submit-btn" id="register-btn">
+          Create Account
+        </button>
+      </form>
+
+      <div class="form-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/register.js"></script>
+</body>
+</html>

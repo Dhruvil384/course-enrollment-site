@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your courses and enrollments on CourseHub.">
+  <title>Dashboard — CourseHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar-brand">
+      <span class="icon">🎓</span>
+      CourseHub
+    </a>
+    <ul class="navbar-links">
+      <li><a href="dashboard.html" class="active" id="nav-dashboard">Dashboard</a></li>
+      <li><button class="btn-nav-primary" id="logout-btn">Log Out</button></li>
+    </ul>
+  </nav>
+
+  <!-- Dashboard -->
+  <main class="dashboard">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1>Welcome, <span id="student-name" class="gradient-text">Student</span></h1>
+      <p>Manage your courses and enrollments below.</p>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert alert-success" id="alert-success">
+      <span>✅</span>
+      <span id="success-message"></span>
+    </div>
+    <div class="alert alert-error" id="alert-error">
+      <span>⚠️</span>
+      <span id="error-message"></span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Enrolled Courses</div>
+        <div class="stat-value accent" id="stat-enrolled">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Credits</div>
+        <div class="stat-value accent" id="stat-credits">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Available Courses</div>
+        <div class="stat-value accent" id="stat-available">0</div>
+      </div>
+    </div>
+
+    <!-- My Enrolled Courses -->
+    <div class="section-panel" id="my-courses-section">
+      <h2>📋 My Enrolled Courses</h2>
+      <div id="my-courses-container">
+        <div class="empty-state" id="no-enrollments">
+          <div class="empty-icon">📭</div>
+          <p>You haven't enrolled in any courses yet. Browse available courses below!</p>
+        </div>
+        <table class="enrollments-table" id="enrollments-table" style="display: none;">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Code</th>
+              <th>Instructor</th>
+              <th>Credits</th>
+              <th>Enrolled On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="enrollments-tbody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All Available Courses -->
+    <div class="section-panel" id="available-courses-section">
+      <h2>📚 Available Courses</h2>
+      <div class="courses-grid" id="courses-grid">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
